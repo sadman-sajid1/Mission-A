@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday</title>
+<meta name="claude:search" content="An animated birthday invitation. A sealed envelope on a night sky opens to reveal a card with the party details, a live countdown, floating balloons, a confetti burst and an RSVP with a playful button that dodges the cursor. Resembles an e-card or digital party invite.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --night:#ffc2da; --dusk:#ff7fb0; --pink:#ff3d82; --gold:#ffd36e; --lilac:#8a1c4f; --paper:#fff4f8; --ink:#6b1240;
+  --display:"Bagel Fat One","Trebuchet MS",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;min-height:100vh;font-family:var(--body);color:var(--paper);overflow-x:hidden;
+  background:radial-gradient(120% 80% at 50% 110%,var(--dusk) 0%,var(--night) 60%) fixed,var(--night)}
+#stars,#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#confetti{z-index:50}
+.sky{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none}
+.balloon{position:absolute;bottom:-160px;width:54px;height:68px;border-radius:50% 50% 48% 48%;opacity:.85;
+  animation:rise linear infinite}
+.balloon::before{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:70px;background:rgba(255,244,230,.45);transform-origin:top;animation:sway 3s ease-in-out infinite alternate}
+@keyframes rise{to{transform:translateY(calc(-100vh - 320px))}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+
+main{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+main>*{grid-area:1/1}
+
+/* envelope */
+.stage{display:grid;place-items:center;gap:28px;text-align:center;transition:opacity .6s,transform .8s}
+.stage.gone{opacity:0;transform:translateY(40px) scale(.96);pointer-events:none}
+.env{position:relative;isolation:isolate;width:min(84vw,360px);height:calc(min(84vw,360px)*2/3);animation:bob 3.6s ease-in-out infinite}
+.env.open{animation-play-state:paused}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+.env .back{position:absolute;top:0;right:0;bottom:0;left:0;background:#d92a6e;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.env .letter{position:absolute;left:7%;right:7%;top:6%;height:88%;background:var(--paper);border-radius:6px;color:var(--ink);
+  display:grid;place-items:center;font-family:var(--display);font-size:1.3rem;transition:transform .9s .55s cubic-bezier(.3,1.3,.5,1)}
+.env.open .letter{transform:translateY(-62%)}
+.env .pocket{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:10px;background:#f0679a;
+  -webkit-clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#ff7fae;border-radius:10px 10px 0 0;
+  -webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.env.open .flap{transform:scaleY(-1);z-index:-1}
+.seal{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:4;border:0;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 55%,#d99a2b);color:#7a3b00;font-size:28px;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);animation:pulse 1.8s ease-in-out infinite;transition:opacity .3s,transform .3s}
+.env.open .seal{opacity:0;transform:scale(.4);animation:none;pointer-events:none}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,211,110,.0),0 0 24px 6px rgba(255,211,110,.55)}}
+.hint{margin:0;color:var(--lilac);font-size:1rem;transition:opacity .3s}
+
+/* card */
+.card{display:none;position:relative;width:min(92vw,460px);background:var(--paper);color:var(--ink);border-radius:22px;padding:34px 26px 28px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.5)}
+.card.show{display:block;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.8) rotate(-3deg)}}
+.card p{margin:0}
+.lead{font-size:1.05rem;color:#6b4a8a}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,11vw,3.4rem);line-height:1;margin:10px 0 4px;color:var(--pink);
+  text-shadow:3px 3px 0 #ffc2da}
+h1 b{display:inline-block;white-space:nowrap;font-weight:400}
+h1 b span{display:inline-block;animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}}
+.age{font-family:var(--display);font-size:1.5rem;margin:6px 0 18px}
+.msg{line-height:1.6;max-width:34ch;margin:0 auto 20px!important}
+dl{margin:0 0 20px;display:grid;gap:10px;text-align:left}
+dl div{display:grid;grid-template-columns:2.2rem 1fr;align-items:center;gap:6px;background:#ffe9f1;border-radius:14px;padding:10px 14px}
+dl dt{font-size:1.4rem}
+dd{margin:0;font-weight:700}
+dd small{display:block;font-weight:400;color:#a03a6c}
+.count{display:flex;justify-content:center;margin-bottom:22px}
+.count div{margin:0 5px;min-width:62px;padding:8px 6px;border-radius:12px;background:var(--pink);color:#fff;box-shadow:0 4px 0 #c23468}
+.count b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem}
+.count span{font-size:.8rem;color:#ffd0e3}
+.rsvp{position:relative;display:flex;justify-content:center;flex-wrap:wrap;min-height:52px}
+button.btn{margin:6px;font:700 1rem var(--body);border:0;border-radius:999px;padding:14px 24px;cursor:pointer;transition:transform .15s}
+button.btn:hover{transform:scale(1.05)}
+.yes{background:var(--pink);color:#fff;box-shadow:0 6px 0 #c23468}
+.yes:active{transform:translateY(4px);box-shadow:0 2px 0 #c23468}
+.no{background:#ffd9e8;color:var(--ink);transition:transform .14s ease-out}
+.no.run{position:fixed;z-index:60}
+.done{display:none;font-family:var(--display);font-size:1.5rem;color:var(--pink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main>
+  <section class="stage" id="stage">
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="letter">For Alishfa</div>
+      <div class="pocket"></div>
+      <div class="flap"></div>
+      <button class="seal" id="seal" aria-label="Open the invitation">&#9829;</button>
+    </div>
+    <p class="hint">Tap the seal to open</p>
+  </section>
+
+  <article class="card" id="card">
+    <h1 id="title" aria-label="Happy Birthday">Happy Birthday</h1>
+    <p class="age" id="age">DAMNNNN YOU’RE 20?????</p>
+    <p class="msg" id="msg">Dress code: brown and white. We will be fancy.</p>
+    <dl>
+      <div><dt aria-hidden="true">&#128197;</dt><dd id="when">Wednesday, December 23<small>7:00 PM</small></dd></div>
+      <div><dt aria-hidden="true">&#128205;</dt><dd id="where">360 Moodie Dr<small>I’ll pick you up ;)</small></dd></div>
+    </dl>
+    <div class="count" id="count" aria-live="off"></div>
+    <div class="rsvp" id="rsvp">
+      <button class="btn yes" id="yes">I’ll be there!</button>
+      <button class="btn no" id="no">Maybe</button>
+    </div>
+    <p class="done" id="done">Yay! See you there &#127881;</p>
+  </article>
+</main>
+
+<script>
+/* ---- Edit these details ---- */
+const CFG = {
+  name: "Alishfa",
+  title: "Happy Birthday",
+  date: "2026-12-23T19:00:00"
+};
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* stars */
+(function(){
+  const c = document.getElementById("stars"), x = c.getContext("2d");
+  let w, h, s = [];
+  function size(){ w = c.width = innerWidth; h = c.height = innerHeight;
+    s = Array.from({length: Math.min(120, Math.floor(w*h/9000))}, () => ({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.4+.3, p:Math.random()*6})); }
+  function draw(t){
+    x.clearRect(0,0,w,h);
+    s.forEach(o => { x.globalAlpha = .4 + .6*Math.abs(Math.sin(t/1200 + o.p)); x.fillStyle = "#fff4e6"; x.beginPath(); x.arc(o.x,o.y,o.r,0,7); x.fill(); });
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", size); size(); requestAnimationFrame(draw);
+})();
+
+/* balloons */
+(function(){
+  const sky = document.getElementById("sky"), cols = ["#ff3d82","#fff4f8","#ffd36e","#ff8fb8","#d92a6e"];
+  if(reduce) return;
+  for(let i=0;i<9;i++){
+    const b = document.createElement("div"); b.className = "balloon";
+    b.style.left = (4 + i*11 + Math.random()*5) + "%";
+    b.style.background = cols[i % cols.length];
+    b.style.animationDuration = (14 + Math.random()*12) + "s";
+    b.style.animationDelay = (-Math.random()*20) + "s";
+    b.style.transform = "scale(" + (.7 + Math.random()*.6) + ")";
+    sky.appendChild(b);
+  }
+})();
+
+/* confetti */
+const cv = document.getElementById("confetti"), cx = cv.getContext("2d");
+let parts = [], running = false;
+function fit(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", fit); fit();
+function burst(n){
+  if(reduce) return;
+  const cols = ["#ff3d82","#ffd36e","#ff8fb8","#fff4f8","#d92a6e"];
+  for(let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, v = 6 + Math.random()*9;
+    parts.push({x:innerWidth/2, y:innerHeight*.55, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 6, w:6+Math.random()*6, h:4+Math.random()*5,
+      r:Math.random()*6, vr:(Math.random()-.5)*.4, c:cols[i%cols.length], life:140+Math.random()*60});
+  }
+  if(!running){ running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts = parts.filter(p => p.life-- > 0 && p.y < cv.height + 20);
+  parts.forEach(p => {
+    p.vy += .28; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.globalAlpha = Math.min(1, p.life/40);
+    cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
+  });
+  if(parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0,0,cv.width,cv.height); }
+}
+
+/* fill text */
+const title = document.getElementById("title");
+title.textContent = "";
+let n = 0;
+CFG.title.split(" ").forEach(word => {
+  const wd = document.createElement("b"); wd.setAttribute("aria-hidden","true");
+  word.split("").forEach(ch => {
+    const s = document.createElement("span"); s.textContent = ch;
+    s.style.animationDelay = (n++*0.07) + "s"; wd.appendChild(s);
+  });
+  title.appendChild(wd); title.appendChild(document.createTextNode(" "));
+});
+document.querySelector(".letter").textContent = "For " + CFG.name;
+
+/* open envelope */
+const env = document.getElementById("env"), stage = document.getElementById("stage"), card = document.getElementById("card");
+document.getElementById("seal").addEventListener("click", () => {
+  env.classList.add("open"); document.querySelector(".hint").style.opacity = 0;
+  setTimeout(() => stage.classList.add("gone"), 1700);
+  setTimeout(() => { card.classList.add("show"); burst(160); }, 2000);
+});
+
+/* countdown */
+const target = new Date(CFG.date).getTime(), cEl = document.getElementById("count");
+function upd(){
+  const d = target - Date.now();
+  if(isNaN(d) || d <= 0){ cEl.style.display = "none"; return; }
+  const v = [[Math.floor(d/864e5),"days"],[Math.floor(d/36e5)%24,"hours"],[Math.floor(d/6e4)%60,"mins"],[Math.floor(d/1e3)%60,"secs"]];
+  cEl.innerHTML = v.map(a => "<div><b>" + a[0] + "</b><span>" + a[1] + "</span></div>").join("");
+}
+upd(); setInterval(upd, 1000);
+
+/* rsvp */
+document.getElementById("yes").addEventListener("click", () => {
+  document.getElementById("rsvp").style.display = "none";
+  document.getElementById("done").style.display = "block";
+  burst(220); setTimeout(() => burst(120), 400);
+});
+const no = document.getElementById("no");
+let dodges = 0, curX = 0, curY = 0, lastT = 0;
+const lines = ["Maybe?","Are you sure?","Nice try","Too slow","Really?"];
+function settle(){
+  no.textContent = "Okay, yes!"; curX = 0; curY = 0; no.style.transform = "";
+  no.removeEventListener("pointerenter", dodge); no.removeEventListener("touchstart", dodge);
+  no.onclick = () => document.getElementById("yes").click();
+}
+function dodge(e){
+  if(e && e.pointerType === "touch") return;
+  const now = Date.now();
+  if(now - lastT < 180) return;
+  lastT = now;
+  if(dodges >= lines.length){ settle(); return; }
+  if(e) e.preventDefault();
+  no.textContent = lines[dodges++];
+  const c = document.getElementById("card").getBoundingClientRect(), r = no.getBoundingClientRect();
+  const bx = r.left - curX, by = r.top - curY;
+  const x0 = Math.max(c.left + 12, 8), x1 = Math.min(c.right - 12, innerWidth - 8) - r.width;
+  const y0 = Math.max(by - 90, c.top + 8, 8), y1 = Math.min(by + 90, c.bottom - r.height - 8, innerHeight - r.height - 8);
+  curX = x1 > x0 ? x0 + Math.random()*(x1 - x0) - bx : 0;
+  curY = y1 > y0 ? y0 + Math.random()*(y1 - y0) - by : 0;
+  no.style.transform = "translate(" + curX + "px," + curY + "px)";
+}
+no.addEventListener("pointerenter", dodge);
+no.addEventListener("touchstart", dodge, {passive:false});
+</script>
+</body>
+</html>
